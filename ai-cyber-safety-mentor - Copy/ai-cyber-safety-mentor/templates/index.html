@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>CyberGuard AI | Next-Gen Cyber Immunity</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="navbar-wrapper">
+        <nav class="navbar">
+            <a href="/" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 22S20 18 20 10V5L12 2L4 5V10C4 18 12 22 12 22Z" stroke="#00d4aa" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                CyberGuard <span class="text-cyan">AI</span>
+            </a>
+            <div class="nav-links">
+                <a href="/" class="active">Home</a>
+                <a href="/challenge">Simulation</a>
+                <a href="/scam-detection">Scam Checker</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-outline">User Login</button>
+                <button class="btn-primary" style="background: var(--primary-cyan); color: #000;">Admin Portal</button>
+            </div>
+        </nav>
+    </div>
+
+    <div class="container"
+        style="display: flex; align-items: center; justify-content: space-between; gap: 40px; margin-top: 60px;">
+
+        <div style="flex: 1; max-width: 600px;">
+            <div class="badge-pill">AI-Powered Cybersecurity Simulation</div>
+            <h1
+                style="font-family: var(--font-heading); font-size: 72px; font-weight: 700; line-height: 1.1; margin: 0 0 24px;">
+                Build Your <span class="text-cyan">Digital<br>Immunity</span><br>
+                Before the<br>Attack Happens.
+            </h1>
+            <p
+                style="font-size: 20px; line-height: 1.6; color: var(--text-muted); margin-bottom: 40px; max-width: 500px;">
+                Most cybersecurity training is passive. CyberGuard AI tests you with real-world simulations, detects
+                your psychological vulnerabilities, and builds a custom risk profile to keep you safe.
+            </p>
+            <div style="display: flex; gap: 16px;">
+                <a href="/challenge" class="btn-primary" style="font-size: 16px; padding: 14px 28px;">Try Simulator
+                    Demo</a>
+                <a href="/scam-detection" class="btn-outline" style="font-size: 16px; padding: 14px 28px;">Analyze a
+                    Message</a>
+            </div>
+        </div>
+
+        <div style="flex: 1; position: relative;">
+            <!-- Glowing bg effect -->
+            <div
+                style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 400px; height: 400px; background: radial-gradient(circle, rgba(0, 240, 255, 0.15) 0%, transparent 70%); filter: blur(40px); z-index: -1;">
+            </div>
+
+            <div class="card-dark" style="background: #111115; max-width: 380px; margin-left: auto;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 30px;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-cyan)"
+                        stroke-width="2">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                    </svg>
+                    <span style="font-weight: 600; font-family: var(--font-heading);">AI Risk Assessment</span>
+                </div>
+
+                <div style="height: 10px; background: #222; border-radius: 5px; margin-bottom: 30px; overflow: hidden;">
+                    <div style="height: 100%; width: 68%; background: linear-gradient(90deg, #ff4d4f, #faad14);"></div>
+                </div>
+
+                <h2 style="font-family: var(--font-heading); font-size: 32px; margin: 0 0 16px;">Vulnerability<br>Score:
+                    68</h2>
+
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 15px;">
+                    <span class="text-muted">Status:</span>
+                    <span style="color: #faad14; font-weight: 600;">At Risk</span>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 15px;">
+                    <span class="text-muted">Weakness:</span>
+                    <span
+                        style="background: rgba(255,255,255,0.1); padding: 4px 12px; border-radius: 6px; font-size: 13px;">Authority
+                        Bias</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

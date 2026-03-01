@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI Scam Detector - CyberGuard AI</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="navbar-wrapper">
+        <nav class="navbar">
+            <a href="/" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 22S20 18 20 10V5L12 2L4 5V10C4 18 12 22 12 22Z" stroke="#00d4aa" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                CyberGuard <span class="text-cyan">AI</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/challenge">Simulation</a>
+                <a href="/scam-detection" class="active">Scam Checker</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-outline" style="border:none">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <div class="container" style="display: flex; justify-content: center; margin-top: 40px;">
+
+        <div class="card-dark"
+            style="width: 100%; max-width: 800px; text-align: center; padding: 60px 40px; position: relative; overflow: hidden;">
+            <!-- Glowing bg effect -->
+            <div
+                style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 600px; height: 300px; background: radial-gradient(ellipse, rgba(0, 240, 255, 0.1) 0%, transparent 60%); z-index: 0; pointer-events: none;">
+            </div>
+
+            <h1
+                style="font-family: var(--font-heading); font-size: 48px; margin: 0 0 20px; position: relative; z-index: 1;">
+                AI Scam <span class="text-cyan">Detector</span>
+            </h1>
+
+            <p style="font-size: 16px; color: var(--text-main); margin-bottom: 40px; position: relative; z-index: 1;">
+                Paste a suspicious message below and our AI will analyze its psychological triggers.
+            </p>
+
+            <div style="position: relative; z-index: 1; text-align: center;">
+                <textarea id="message"
+                    placeholder="Paste message here... e.g., 'Congratulations! You won ₹5 lakh. Click below to claim.'"></textarea>
+
+                <button onclick="analyze()" id="analyzeBtn" class="btn-primary"
+                    style="padding: 14px 40px; font-size: 16px; position: relative; z-index: 2; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 8px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    Analyze Now
+                </button>
+            </div>
+
+            <div id="result" class="hidden"
+                style="text-align: left; margin-top: 20px; background: rgba(0,0,0,0.3); padding: 30px; border-radius: 16px; border: 1px solid var(--card-border);">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function analyze() {
+            let message = document.getElementById("message").value;
+            const btn = document.getElementById("analyzeBtn");
+            btn.disabled = true;
+            btn.innerHTML = 'Analyzing...';
+
+            fetch("/analyze", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: "message=" + encodeURIComponent(message)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    btn.disabled = false;
+                    btn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Analyze Now`;
+
+                    let riskColor = "green";
+                    if (data.confidence >= 70) riskColor = "red";
+                    else if (data.confidence >= 40) riskColor = "orange";
+
+                    let advisoryHTML = "";
+                    if (data.learning_cards && data.learning_cards.length > 0) {
+                        advisoryHTML = `
+                    <div style="margin-top:20px; color:var(--text-muted); font-size: 14px; background: rgba(0, 240, 255, 0.05); padding: 15px; border-radius: 10px; border: 1px solid rgba(0, 240, 255, 0.1);">
+                        <div style="color:var(--primary-cyan); font-weight:bold; margin-bottom:8px;">Breakdown:</div>
+                        ${data.learning_cards.map(item => `<div>• ${item}</div>`).join("")}
+                    </div>
+                `;
+                    }
+
+                    document.getElementById("result").classList.remove("hidden");
+                    document.getElementById("result").innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px">
+                    <h3 style="margin:0; font-family:var(--font-heading); font-size:24px">Verdict</h3>
+                    <div class="risk ${riskColor}">${data.label}</div>
+                </div>
+
+                <div style="font-size:14px; color:var(--text-muted); margin-bottom: 8px;">Confidence Score: ${data.confidence}%</div>
+                <div class="progress-container" style="margin-bottom:20px">
+                    <div class="progress-fill" style="width:${data.confidence}%; background:${riskColor === 'red' ? 'var(--danger)' : (riskColor === 'orange' ? 'var(--warning)' : 'var(--success)')}"></div>
+                </div>
+
+                <div style="font-size:14px"><b>Psychological Triggers:</b> <span class="text-cyan">${data.triggers.length > 0 ? data.triggers.join(", ") : "None Detected"}</span></div>
+
+                ${advisoryHTML}
+            `;
+                })
+                .catch(e => {
+                    btn.disabled = false;
+                    btn.innerHTML = 'Analyze Now';
+                });
+        }
+    </script>
+</body>
+
+</html>

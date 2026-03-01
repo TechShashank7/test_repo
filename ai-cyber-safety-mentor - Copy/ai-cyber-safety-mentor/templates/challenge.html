@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Simulation - CyberGuard AI</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="navbar-wrapper">
+        <nav class="navbar">
+            <a href="/" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 22S20 18 20 10V5L12 2L4 5V10C4 18 12 22 12 22Z" stroke="#00d4aa" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                CyberGuard <span class="text-cyan">AI</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/challenge" class="active">Simulation</a>
+                <a href="/scam-detection">Scam Checker</a>
+            </div>
+            <div class="nav-actions">
+                <span style="color:var(--text-muted); font-size:14px; margin-top:10px; margin-right:15px">Score: <span
+                        id="liveScore" style="color:var(--primary-cyan); font-weight:bold;">{{ risk }}</span></span>
+                <!-- removed admin portal button for space on simulation page -- we'll just have the auth icon like in vercel -->
+                <button class="btn-outline" style="border:none">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <div class="container" style="padding-top: 50px;">
+
+        <div class="phone-mockup">
+            <div class="phone-notch"></div>
+
+            <div class="phone-header">
+                <span>9:41</span>
+                <div style="display:flex; gap:5px">
+                    <!-- signal, wifi, battery -->
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 4v16" />
+                    </svg>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01" />
+                    </svg>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="7" width="16" height="10" rx="2" ry="2" />
+                        <line x1="22" y1="11" x2="22" y2="13" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="phone-content" id="phoneContentScroll">
+                <div class="sender-info">
+                    <div class="sender-avatar">S</div>
+                    <div class="sender-details">
+                        <span class="sender-name">Unknown_Entity</span>
+                        <span class="sender-time">Now • SMS</span>
+                    </div>
+                </div>
+
+                <div class="message-bubble">
+                    {{ scenario.message }}
+                </div>
+
+                <form id="challengeForm" style="margin-top: 15px;">
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 20px; font-weight:600">IDENTIFY
+                        RED FLAGS (OPTIONAL)</div>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label"><input type="checkbox" name="flags" value="link"> Suspicious
+                            Link</label>
+                        <label class="checkbox-label"><input type="checkbox" name="flags" value="authority"> Authority
+                            Misuse</label>
+                        <label class="checkbox-label"><input type="checkbox" name="flags" value="urgency"> Urgency
+                            Tactic</label>
+                        <label class="checkbox-label"><input type="checkbox" name="flags" value="reward"> Reward
+                            Lure</label>
+                    </div>
+
+                    <div
+                        style="font-size: 12px; color: var(--text-muted); margin-top: 25px; margin-bottom: 10px; font-weight:600">
+                        ACTION SIMULATION</div>
+                    <div class="action-radio-group">
+                        <label class="action-radio-label">
+                            <input type="radio" name="action" value="ignore" required>
+                            Ignore & Delete
+                        </label>
+                        <label class="action-radio-label">
+                            <input type="radio" name="action" value="verify">
+                            Verify Source
+                        </label>
+                        <label class="action-radio-label"
+                            style="background:#2a1111; color:#ff4d4f; border:1px solid rgba(255,0,0,0.3);">
+                            <input type="radio" name="action" value="click">
+                            Follow Link
+                        </label>
+                        <label class="action-radio-label"
+                            style="background:#2a1111; color:#ff4d4f; border:1px solid rgba(255,0,0,0.3);">
+                            <input type="radio" name="action" value="share">
+                            Provide Info
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width: 100%; margin-top: 20px;">Submit
+                        Action</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            function animateScore(newScore) {
+                const scoreEl = document.getElementById("liveScore");
+                let current = parseInt(scoreEl.innerText);
+                const interval = setInterval(() => {
+                    if (current === newScore) {
+                        clearInterval(interval);
+                    } else {
+                        current += (newScore > current ? 1 : -1);
+                        scoreEl.innerText = current;
+                    }
+                }, 20);
+            }
+
+            const form = document.getElementById("challengeForm");
+
+            if (form) {
+                form.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    const formData = new FormData(this);
+
+                    fetch("/submit_round", {
+                        method: "POST",
+                        body: formData
+                    })
+                        .then(res => res.json())
+                        .then(data => {
+                            const oldFeedback = document.querySelector(".feedback-card");
+                            if (oldFeedback) oldFeedback.remove();
+
+                            const feedbackDiv = document.createElement("div");
+                            feedbackDiv.classList.add("feedback-card");
+
+                            let explanation = "";
+
+                            if (data.success) {
+                                feedbackDiv.classList.add("feedback-success");
+                                explanation += "<h3 style='margin:0 0 10px; color:var(--success)'>Threat Neutralized</h3>";
+                            } else {
+                                feedbackDiv.classList.add("feedback-fail");
+                                explanation += "<h3 style='margin:0 0 10px; color:var(--danger)'>Security Breach</h3>";
+                            }
+
+                            if (data.selected_flags.length > 0) {
+                                explanation += `<p style="font-size:13px; margin:5px 0"><b>Flagged:</b> ${data.selected_flags.join(", ")}</p>`;
+                            }
+                            explanation += `<p style="font-size:13px; margin:5px 0"><b>Actual:</b> ${data.correct_flags.join(", ")}</p>`;
+
+                            if (data.action !== data.correct_action) {
+                                explanation += `<p style="font-size:13px; margin:5px 0"><b>Safe Action:</b> ${data.correct_action}</p>`;
+                            }
+
+                            feedbackDiv.innerHTML = explanation;
+                            document.getElementById("phoneContentScroll").appendChild(feedbackDiv);
+
+                            form.querySelector("button").style.display = 'none';
+
+                            animateScore(data.score);
+
+                            const btnWrapper = document.createElement("div");
+                            btnWrapper.innerHTML = `
+                    <button class="btn-primary" style="width:100%; margin-top: 15px;" onclick="window.location.href='${data.game_over ? '/result' : '/next_round'}'">
+                        ${data.game_over ? 'View Report' : 'Next Message'}
+                    </button>
+                `;
+                            document.getElementById("phoneContentScroll").appendChild(btnWrapper);
+
+                            // Scroll phone to bottom
+                            const phoneScroll = document.getElementById("phoneContentScroll");
+                            phoneScroll.scrollTop = phoneScroll.scrollHeight;
+                        });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

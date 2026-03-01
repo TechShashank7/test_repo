@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Diagnostic Results - CyberGuard AI</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="navbar-wrapper">
+        <nav class="navbar">
+            <a href="/" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 22S20 18 20 10V5L12 2L4 5V10C4 18 12 22 12 22Z" stroke="#00d4aa" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                CyberGuard <span class="text-cyan">AI</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/challenge">Simulation</a>
+                <a href="/scam-detection">Scam Checker</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-outline" style="border:none">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <div class="container" style="display: flex; justify-content: center; margin-top: 40px;">
+
+        <div class="card-dark" style="width: 100%; max-width: 700px; text-align: center; padding: 50px 40px;">
+
+            <h2 style="font-family: var(--font-heading); font-size: 36px; margin: 0 0 10px;">Simulation Diagnostic
+                Result</h2>
+            <div style="font-size: 16px; color: var(--text-muted); margin-bottom: 40px;">Your custom vulnerability
+                profile based on the stress test.</div>
+
+            <div
+                style="display: flex; justify-content: center; align-items: center; gap: 40px; margin-bottom: 40px; background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); padding: 30px; border-radius: 20px;">
+                <div style="text-align: left;">
+                    <div style="font-size: 14px; color: var(--text-muted); margin-bottom: 5px;">Final Risk Score</div>
+                    <div
+                        style="font-family: var(--font-heading); font-size: 56px; font-weight: 700; color: {% if verdict == 'Cyber Guardian' %}var(--success){% elif verdict == 'Aware but Vulnerable' %}var(--warning){% else %}var(--danger){% endif %}; line-height: 1;">
+                        {{ score }}</div>
+                    <div
+                        style="margin-top: 10px; display: inline-block; background: rgba(255,255,255,0.1); padding: 4px 12px; border-radius: 99px; font-size: 13px; font-weight: 600;">
+                        {{ verdict }}</div>
+                </div>
+
+                <div style="width: 1px; height: 80px; background: var(--card-border);"></div>
+
+                <div style="text-align: left;">
+                    <div style="font-size: 14px; color: var(--text-muted); margin-bottom: 15px;">Dominant Weakness</div>
+                    <div style="font-size: 20px; font-weight: 600; color: var(--primary-cyan); margin-bottom: 15px;">{{
+                        dominant_vulnerability }}</div>
+                    <div style="font-size: 13px; color: #a1a1a9; max-width: 250px; line-height: 1.5;">{{ recommendation
+                        }}</div>
+                </div>
+            </div>
+
+            <h3 style="text-align: left; font-family: var(--font-heading); font-size: 20px; margin-bottom: 20px;">
+                Vulnerability Breakdown</h3>
+            <div
+                style="background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); border-radius: 16px; padding: 20px; text-align: left; margin-bottom: 40px;">
+
+                <div
+                    style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                    <span style="color: var(--text-main);">Urgency Susceptibility</span>
+                    <span style="color: var(--primary-cyan); font-weight: 600;">{{ breakdown.urgency }}</span>
+                </div>
+                <div
+                    style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                    <span style="color: var(--text-main);">Authority Bias</span>
+                    <span style="color: var(--primary-cyan); font-weight: 600;">{{ breakdown.authority }}</span>
+                </div>
+                <div
+                    style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                    <span style="color: var(--text-main);">Reward/Greed Lure</span>
+                    <span style="color: var(--primary-cyan); font-weight: 600;">{{ breakdown.reward }}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 12px 0;">
+                    <span style="color: var(--text-main);">Link Verification</span>
+                    <span style="color: var(--primary-cyan); font-weight: 600;">{{ breakdown.link }}</span>
+                </div>
+
+            </div>
+
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <a href="/challenge" class="btn-primary" style="padding: 14px 30px;">Retake Simulation</a>
+                <a href="/" class="btn-outline" style="padding: 14px 30px;">Return to Home</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
